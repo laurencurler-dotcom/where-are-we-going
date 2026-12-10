@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Trip Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="pass" aria-label="Trip details">
+      <div class="pass-top">
+        <span class="eyebrow" id="hdr-eyebrow"></span>
+        <h1 id="hdr-title"></h1>
+        <p class="lede" id="hdr-lede"></p>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="stub" id="hdr-stub"></div>
+    </section>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <section class="card" id="stage" aria-live="polite"></section>
+
+    <div class="nav" id="nav">
+      <button class="btn ghost" id="back" type="button"></button>
+      <button class="btn primary" id="next" type="button" disabled></button>
+    </div>
+
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <!-- Edit config.js to customize. app.js should not need changes. -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
