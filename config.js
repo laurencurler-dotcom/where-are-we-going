@@ -1,34 +1,35 @@
 /*
  * ============================================================
- *  TRIP SURVEY — EDIT EVERYTHING HERE
+ *  TRIP SURVEY: EDIT EVERYTHING HERE
  * ============================================================
- *  This is the only file you need to change for a new trip.
- *  Tip: "{host}" anywhere in a string is replaced with host.name.
- *  Emoji are fine anywhere. Keep the commas and quotes intact.
+ *  This is the only file you need to change.
+ *  - "{host}" anywhere in a string is replaced with host.name.
+ *  - Emoji are fine anywhere. Keep the commas and quotes intact.
+ *  - Want a real-world example? See examples/40th-birthday.js
  * ============================================================
  */
 window.SURVEY_CONFIG = {
 
-  // Who is sending the survey (shown in the header and the final screen)
+  // Who is sending the survey (the planner). Shown in the header and the last screen.
   host: {
-    name: "Lauren",
-    pronoun: "She" // used in "She takes it from here." on the last screen
+    name: "Sam",
+    pronoun: "They" // only used if you write "{pronoun}" in any text below
   },
 
   // Browser tab title
-  pageTitle: "Your 40th, Your Vibe",
+  pageTitle: "Tell me the vibe",
 
   // ---------- Header ("boarding pass") ----------
   header: {
     eyebrow: "Boarding pass · From {host}",
-    title: "Your 40th, your vibe",
-    titleEmoji: "👑",          // set to "" to hide
-    lede: "Five quick picks, about a minute. You tell me the vibe, and I'll pick the place.",
-    // The three little fields under the perforation. Add/remove as you like (1–4 works best).
+    title: "Tell me the vibe. I'll pick the place.",
+    titleEmoji: "✈️",          // set to "" to hide
+    lede: "A few quick picks, about a minute. You set the vibe, and I'll do the planning.",
+    // Small fields under the perforation. 1–4 work best; use [] to hide.
     stub: [
-      { label: "From", value: "JFK" },
+      { label: "From", value: "Home" },
       { label: "To",   value: "TBD" },
-      { label: "When", value: "Early Nov" }
+      { label: "When", value: "Soon" }
     ]
   },
 
@@ -39,7 +40,7 @@ window.SURVEY_CONFIG = {
   // title, hint (or null), and options. Option "d" is an optional description (or null).
   questions: [
     {
-      id: "temp", key: "Temperature", title: "Pick your November weather", hint: null,
+      id: "temp", key: "Temperature", title: "Pick your weather", hint: null,
       options: [
         { t: "🌴 Beaches and patios", d: "75°F and up" },
         { t: "🧥 Sweater weather",   d: "50s to 60s" },
@@ -55,38 +56,48 @@ window.SURVEY_CONFIG = {
       ]
     },
     {
-      id: "energy", key: "Energy", title: "Wherever we are, what are we doing?", hint: null,
+      id: "energy", key: "Energy", title: "Wherever we are, what are we doing?", hint: "Energy is how much of that access we actually use.",
       options: [
         { t: "🕶️ More horizontal", d: "Mostly lounging, wherever we are, with a little adventure on the side." },
-        { t: "👟 More vertical",   d: "On the move: 20,000+ steps, exploring, day trips. A rest day is the reward." }
+        { t: "👟 More vertical",   d: "On the move: lots of steps, exploring, day trips. A rest day is the reward." }
+      ]
+    },
+    {
+      id: "budget", key: "Budget", title: "What's the budget?", hint: "Roughly. Think about how we sleep and how we eat.",
+      options: [
+        { t: "🥪 Hostels and sandwiches",   d: "Cheap and cheerful. Save it for the experiences." },
+        { t: "🧳 Grown-ups, but reasonable", d: "Comfortable and clean. Nothing flashy." },
+        { t: "🥂 Treat ourselves",           d: "A nice hotel and a couple of great dinners." },
+        { t: "💎 Go big",                    d: "Five stars and Michelin. It's an occasion." }
       ]
     },
     {
       id: "digs", key: "Digs", title: "Where are we sleeping?", hint: null,
       options: [
-        { t: "Posh hotel", d: null },
-        { t: "Vibey Airbnb", d: null },
+        { t: "A hotel", d: "Someone else makes the bed." },
+        { t: "A vibey rental", d: "Airbnb-style, with a kitchen and some character." },
         { t: "The best location, even if it's rustic", d: null }
       ]
     },
     {
-      id: "bday", key: "Birthday", title: "How about the big day itself?", hint: null,
+      id: "dates", key: "Dates", title: "How fixed are the dates?", hint: null,
       options: [
-        { t: "I need to be there on my actual birthday", d: null },
-        { t: "Celebrating on either side of the day is fine", d: null }
+        { t: "Locked", d: "These exact dates, no moving them." },
+        { t: "A little wiggle room", d: "A day or two either way is fine." },
+        { t: "Wide open", d: "Pick the best time to go." }
       ]
     }
   ],
 
-  // ---------- Final "crown what matters" step ----------
+  // ---------- Final "what matters most" step ----------
   priorities: {
     maxPicks: 2,
-    icon: "👑",
+    icon: "🔥",
     eyebrow: "Last step · What matters most",
-    title: "Crown what matters most",
+    title: "What matters most?",
     hint: "Tap {icon} on up to {max}. I'll protect those. Everything else is my call.",
-    needOne: "Crown at least 1 to finish.",
-    counter: "{n} of {max} crowned",
+    needOne: "Pick at least 1 to finish.",
+    counter: "{n} of {max} picked",
     nextButton: "See my results",
     requestsLabel: "Special requests?",
     requestsHint: "Optional. Examples: must have water, a spa day, no red-eyes.",
@@ -97,8 +108,8 @@ window.SURVEY_CONFIG = {
   results: {
     eyebrow: "All set",
     title: "Now send it to {host}",
-    hint: "Copy your answers and text them over. {pronoun} takes it from here.",
-    summaryHeading: "My 40th trip vibe 👑",
+    hint: "Copy your answers and text them over. I'll take it from here.",
+    summaryHeading: "My trip vibe ✈️",
     requestsLine: "Special requests",
     requestsNone: "none",
     copyButton: "Copy my answers",
