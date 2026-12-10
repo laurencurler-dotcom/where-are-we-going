@@ -49,10 +49,13 @@ Open `index.html` in a browser. That's it.
 
 ## Publish on GitHub Pages
 
-1. Create a new GitHub repo and push this folder to its `main` branch.
-2. In the repo: **Settings → Pages → Source: GitHub Actions**.
-3. The included workflow (`.github/workflows/pages.yml`) deploys on every push.
-   Your link will be `https://<username>.github.io/<repo-name>/`.
+1. Push this folder to the `main` branch of a GitHub repo.
+2. In the repo: **Settings → Pages → Build and deployment**. Set Source to **Deploy from a branch**,
+   then set the branch to **main** and the folder to **/ (root)**, and click **Save**.
+3. After a minute, the site is live at `https://<username>.github.io/<repo-name>/`.
+   Every push to `main` updates it.
+
+Live demo: https://laurencurler-dotcom.github.io/where-are-we-going/
 
 ## How answers come back
 
